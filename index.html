@@ -1,0 +1,1071 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hacmat Stitches & Islamic Store</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind Custom Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              deep: '#1B4332',
+              mid: '#2D6A4F',
+              light: '#E8F1EC',
+            },
+            gold: {
+              champagne: '#D4AF37',
+              soft: '#F5EED6',
+              dark: '#B08D26',
+            },
+            cream: '#FAF9F6',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Smooth subtle scrollbars for filter pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Custom subtle animation for tab transitions and toasts */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    /* Subtle Islamic geometric pattern overlay for hero cards */
+    .geo-pattern {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.18) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-cream text-stone-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ===================== STICKY HEADER ===================== -->
+  <header class="sticky top-0 z-40 bg-emerald-deep text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-full bg-gold-champagne/20 border border-gold-champagne/60 flex items-center justify-center shrink-0">
+          <!-- Minimal Crescent & Star Inline SVG -->
+          <svg class="w-5 h-5 text-gold-champagne" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 8.94 10.06A7 7 0 0 1 12 3zm5.5 2.5.62 1.88h1.98l-1.6 1.16.61 1.89-1.61-1.17-1.6 1.17.61-1.89-1.6-1.16h1.98L17.5 5.5z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-serif text-lg sm:text-xl font-semibold tracking-wide text-white truncate">
+            Hacmat Stitches &amp; Islamic Store
+          </h1>
+          <p class="text-[11px] sm:text-xs text-gold-champagne/95 tracking-wider truncate">
+            Modest Fashion &bull; Custom Tailoring &bull; Essentials
+          </p>
+        </div>
+      </div>
+
+      <!-- Shopping Bag Icon Button -->
+      <button
+        id="header-bag-btn"
+        onclick="switchTab('bag')"
+        class="relative p-2.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition flex items-center justify-center shrink-0"
+        aria-label="Open Shopping Bag"
+      >
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span
+          id="header-bag-badge"
+          class="absolute -top-1 -right-1 bg-gold-champagne text-emerald-deep text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow"
+        >
+          0
+        </span>
+      </button>
+    </div>
+
+    <!-- Desktop / Top Navigation Tabs -->
+    <nav class="bg-emerald-deep/95 border-t border-white/10">
+      <div class="max-w-4xl mx-auto px-2 sm:px-4 grid grid-cols-3 gap-1">
+        <button
+          data-tab="store"
+          onclick="switchTab('store')"
+          class="tab-btn py-3 px-2 text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 border-b-2 transition"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span>Islamic Store</span>
+        </button>
+
+        <button
+          data-tab="stitches"
+          onclick="switchTab('stitches')"
+          class="tab-btn py-3 px-2 text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 border-b-2 transition"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" />
+          </svg>
+          <span>Custom Stitches</span>
+        </button>
+
+        <button
+          data-tab="bag"
+          onclick="switchTab('bag')"
+          class="tab-btn py-3 px-2 text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 border-b-2 transition"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>Shopping Bag</span>
+          <span id="tab-bag-count" class="hidden sm:inline-flex text-[11px] bg-gold-champagne/25 text-gold-soft px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================== MAIN CONTENT AREA ===================== -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 pb-20">
+
+    <!-- ==================== TAB 1: ISLAMIC STORE ==================== -->
+    <section id="tab-store" class="animate-fade-in">
+      <!-- Welcome Boutique Banner -->
+      <div class="rounded-2xl bg-gradient-to-br from-emerald-deep to-emerald-mid text-white p-5 sm:p-6 mb-6 shadow-md relative overflow-hidden geo-pattern">
+        <div class="relative z-10 max-w-lg">
+          <span class="inline-block text-[11px] uppercase tracking-widest text-gold-champagne font-semibold bg-black/20 px-2.5 py-1 rounded-full mb-2">
+            Welcome to Hacmat
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold leading-snug mb-1.5">
+            Timeless Modesty &amp; Thoughtful Essentials
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-light/90 mb-4">
+            Browse curated hijabs, abayas, prayer mats, attar oils, and fabrics—or request bespoke tailoring in Custom Stitches.
+          </p>
+          <button
+            onclick="switchTab('stitches')"
+            class="inline-flex items-center gap-2 bg-gold-champagne hover:bg-gold-dark text-emerald-deep text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow transition active:scale-95"
+          >
+            Book Custom Tailoring
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="space-y-3 mb-6">
+        <!-- Search Input -->
+        <div class="relative">
+          <svg class="w-5 h-5 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            oninput="renderCatalog()"
+            placeholder="Search hijabs, abayas, attar, prayer mats..."
+            class="w-full pl-11 pr-4 py-3 rounded-xl bg-white border border-stone-200 focus:outline-none focus:ring-2 focus:ring-emerald-deep/30 focus:border-emerald-deep text-sm shadow-sm"
+          />
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Results Count -->
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-serif text-lg font-semibold text-emerald-deep">Store Collection</h3>
+        <span id="catalog-count" class="text-xs text-stone-500"></span>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="catalog-empty" class="hidden text-center py-12 bg-white rounded-2xl border border-stone-200 shadow-sm mt-4">
+        <div class="text-4xl mb-2">🔍</div>
+        <h4 class="font-serif text-lg text-emerald-deep font-semibold">No matching items found</h4>
+        <p class="text-sm text-stone-500 mt-1 mb-4">Try clearing your search or choosing another category.</p>
+        <button
+          onclick="resetFilters()"
+          class="px-4 py-2 rounded-xl bg-emerald-deep text-white text-sm font-medium hover:bg-emerald-mid transition"
+        >
+          Show All Products
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CUSTOM STITCHES ==================== -->
+    <section id="tab-stitches" class="hidden animate-fade-in">
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
+        <!-- Form Header -->
+        <div class="bg-emerald-deep text-white px-5 py-5 geo-pattern">
+          <span class="text-[11px] uppercase tracking-widest text-gold-champagne font-semibold">Bespoke Tailoring</span>
+          <h2 class="font-serif text-2xl font-semibold mt-0.5">Custom Stitches Request</h2>
+          <p class="text-xs sm:text-sm text-emerald-light/90 mt-1">
+            Tell us the outfit you want sewn, your fabric preference, and optional measurements. We will confirm details via WhatsApp.
+          </p>
+        </div>
+
+        <!-- Form Body -->
+        <form id="custom-stitches-form" onsubmit="handleCustomOrderSubmit(event)" class="p-5 space-y-5">
+          <!-- Garment Type & Pickup Date -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="garment-type" class="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1.5">
+                Garment Type <span class="text-red-500">*</span>
+              </label>
+              <select
+                id="garment-type"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-deep/30 focus:border-emerald-deep"
+              >
+                <option value="Abaya">Abaya</option>
+                <option value="Kaftan / Jalabiya">Kaftan / Jalabiya</option>
+                <option value="Two-Piece Set">Two-Piece Set</option>
+                <option value="Boubou">Boubou</option>
+                <option value="Child's Modest Wear">Child's Modest Wear</option>
+                <option value="Alteration / Repair">Alteration / Repair</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="pickup-date" class="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1.5">
+                Preferred Pickup / Delivery Date <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="date"
+                id="pickup-date"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-deep/30 focus:border-emerald-deep"
+              />
+            </div>
+          </div>
+
+          <!-- Fabric Source -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-2">
+              Fabric Source <span class="text-red-500">*</span>
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-start gap-3 p-3.5 rounded-xl border border-stone-200 bg-cream cursor-pointer hover:border-emerald-deep transition">
+                <input type="radio" name="fabric-source" value="Customer will provide fabric" checked class="mt-0.5 accent-emerald-deep" />
+                <div>
+                  <div class="text-sm font-medium text-stone-800">I will provide my fabric</div>
+                  <div class="text-xs text-stone-500">Drop it off at Hacmat or arrange dispatch</div>
+                </div>
+              </label>
+              <label class="flex items-start gap-3 p-3.5 rounded-xl border border-stone-200 bg-cream cursor-pointer hover:border-emerald-deep transition">
+                <input type="radio" name="fabric-source" value="Buy fabric from Hacmat" class="mt-0.5 accent-emerald-deep" />
+                <div>
+                  <div class="text-sm font-medium text-stone-800">Buy fabric from Hacmat</div>
+                  <div class="text-xs text-stone-500">We will share available fabric photos</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Optional Measurements Grid -->
+          <div class="bg-gold-soft/45 border border-gold-champagne/40 rounded-xl p-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
+              <h3 class="text-xs font-semibold uppercase tracking-wide text-emerald-deep">
+                Optional Measurements (inches)
+              </h3>
+              <span class="text-[11px] text-stone-600">
+                Leave blank if unsure — confirm later via WhatsApp
+              </span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <div>
+                <label for="m-bust" class="block text-[11px] text-stone-600 mb-1">Bust / Chest</label>
+                <input type="text" id="m-bust" placeholder="e.g. 38" class="w-full px-3 py-2 rounded-lg bg-white border border-stone-200 text-sm focus:outline-none focus:border-emerald-deep" />
+              </div>
+              <div>
+                <label for="m-waist" class="block text-[11px] text-stone-600 mb-1">Waist</label>
+                <input type="text" id="m-waist" placeholder="e.g. 32" class="w-full px-3 py-2 rounded-lg bg-white border border-stone-200 text-sm focus:outline-none focus:border-emerald-deep" />
+              </div>
+              <div>
+                <label for="m-hip" class="block text-[11px] text-stone-600 mb-1">Hip</label>
+                <input type="text" id="m-hip" placeholder="e.g. 42" class="w-full px-3 py-2 rounded-lg bg-white border border-stone-200 text-sm focus:outline-none focus:border-emerald-deep" />
+              </div>
+              <div>
+                <label for="m-length" class="block text-[11px] text-stone-600 mb-1">Length</label>
+                <input type="text" id="m-length" placeholder="e.g. 56" class="w-full px-3 py-2 rounded-lg bg-white border border-stone-200 text-sm focus:outline-none focus:border-emerald-deep" />
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <label for="m-sleeve" class="block text-[11px] text-stone-600 mb-1">Sleeve</label>
+                <input type="text" id="m-sleeve" placeholder="e.g. 23" class="w-full px-3 py-2 rounded-lg bg-white border border-stone-200 text-sm focus:outline-none focus:border-emerald-deep" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Style & Color Notes -->
+          <div>
+            <label for="style-notes" class="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1.5">
+              Style, Embroidery &amp; Color Notes
+            </label>
+            <textarea
+              id="style-notes"
+              rows="3"
+              placeholder="Describe neckline, sleeve style, pockets, stones/embroidery, or preferred color..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-deep/30 focus:border-emerald-deep"
+            ></textarea>
+          </div>
+
+          <!-- Customer Contact Details -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="tailor-name" class="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1.5">
+                Customer Name <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="tailor-name"
+                required
+                placeholder="Your full name"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-deep/30 focus:border-emerald-deep"
+              />
+            </div>
+            <div>
+              <label for="tailor-phone" class="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1.5">
+                Phone / WhatsApp Number <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="tel"
+                id="tailor-phone"
+                required
+                placeholder="e.g. 0803 000 0000"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-deep/30 focus:border-emerald-deep"
+              />
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-1">
+            <button
+              type="submit"
+              class="w-full py-3.5 px-5 rounded-xl bg-emerald-deep hover:bg-emerald-mid text-white font-semibold text-sm shadow-md transition active:scale-[0.99] flex items-center justify-center gap-2"
+            >
+              <svg class="w-5 h-5 text-gold-champagne" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+              </svg>
+              Preview WhatsApp Request
+            </button>
+            <p class="text-[11px] text-stone-500 text-center mt-2">
+              Prototype mode: This generates a ready-to-copy message formatted for WhatsApp. No real order is placed yet.
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SHOPPING BAG ==================== -->
+    <section id="tab-bag" class="hidden animate-fade-in">
+      <!-- Empty Bag State -->
+      <div id="bag-empty" class="text-center py-14 px-5 bg-white rounded-2xl border border-stone-200 shadow-sm">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-light flex items-center justify-center text-3xl mb-4">
+          🛍️
+        </div>
+        <h2 class="font-serif text-2xl font-semibold text-emerald-deep">Your shopping bag is empty</h2>
+        <p class="text-sm text-stone-500 max-w-sm mx-auto mt-1.5 mb-6">
+          Explore our curated hijabs, abayas, prayer essentials, scents, and fabrics to add items to your order.
+        </p>
+        <button
+          onclick="switchTab('store')"
+          class="px-5 py-3 rounded-xl bg-emerald-deep hover:bg-emerald-mid text-white text-sm font-semibold shadow transition active:scale-95"
+        >
+          Browse Islamic Store
+        </button>
+      </div>
+
+      <!-- Populated Bag View -->
+      <div id="bag-content" class="hidden space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif text-2xl font-semibold text-emerald-deep">Your Shopping Bag</h2>
+          <button
+            onclick="clearBag()"
+            class="text-xs font-medium text-red-600 hover:text-red-700 underline underline-offset-2"
+          >
+            Clear Bag
+          </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="bag-items" class="space-y-3">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Order Summary & Delivery Options Card -->
+        <div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 space-y-5">
+          <!-- Delivery Toggle -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-2">
+              Delivery Preference
+            </span>
+            <div class="grid grid-cols-2 gap-2 bg-cream p-1 rounded-xl border border-stone-200">
+              <button
+                type="button"
+                id="mode-pickup"
+                onclick="setDeliveryMode('Store Pickup')"
+                class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition"
+              >
+                🏪 Store Pickup (Free)
+              </button>
+              <button
+                type="button"
+                id="mode-delivery"
+                onclick="setDeliveryMode('Local Delivery')"
+                class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition"
+              >
+                🚚 Local Delivery (₦1,500)
+              </button>
+            </div>
+          </div>
+
+          <!-- Customer Name & Address/Note -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="bag-name" class="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1.5">
+                Your Name
+              </label>
+              <input
+                type="text"
+                id="bag-name"
+                placeholder="e.g. Amina Yusuf"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-deep/30 focus:border-emerald-deep"
+              />
+            </div>
+            <div>
+              <label for="bag-note" class="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1.5">
+                Delivery Address / Note
+              </label>
+              <input
+                type="text"
+                id="bag-note"
+                placeholder="Area, landmark, or color preference"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-deep/30 focus:border-emerald-deep"
+              />
+            </div>
+          </div>
+
+          <!-- Price Breakdown -->
+          <div class="border-t border-stone-200 pt-4 space-y-2 text-sm">
+            <div class="flex justify-between text-stone-600">
+              <span>Subtotal</span>
+              <span id="bag-subtotal" class="font-medium text-stone-800">₦0</span>
+            </div>
+            <div class="flex justify-between text-stone-600">
+              <span id="bag-delivery-label">Store Pickup</span>
+              <span id="bag-delivery-fee" class="font-medium text-stone-800">₦0</span>
+            </div>
+            <div class="flex justify-between items-baseline border-t border-dashed border-stone-300 pt-3 mt-2">
+              <span class="font-serif text-lg font-semibold text-emerald-deep">Estimated Total</span>
+              <span id="bag-total" class="text-xl font-bold text-emerald-deep">₦0</span>
+            </div>
+          </div>
+
+          <!-- Generate Order Summary Button -->
+          <div>
+            <button
+              onclick="generateBagSummary()"
+              class="w-full py-3.5 px-5 rounded-xl bg-emerald-deep hover:bg-emerald-mid text-white font-semibold text-sm shadow-md transition active:scale-[0.99] flex items-center justify-center gap-2"
+            >
+              <svg class="w-5 h-5 text-gold-champagne" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Generate Order Summary
+            </button>
+            <p class="text-[11px] text-stone-500 text-center mt-2">
+              Prototype Notice: No real payment processing is connected. Copy your order summary to send via WhatsApp.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-white border-t border-stone-200 py-5 px-4 text-center">
+    <p class="font-serif text-sm font-semibold text-emerald-deep">Hacmat Stitches &amp; Islamic Store</p>
+    <p class="text-xs text-stone-500 mt-1">
+      Interactive prototype for Hacmat Stitches and Islamic Store &bull; Prices shown in Nigerian Naira (₦) are samples.
+    </p>
+  </footer>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-emerald-deep text-white px-4 py-2.5 rounded-full shadow-lg border border-gold-champagne/40 text-xs sm:text-sm font-medium flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-3"
+  >
+    <span class="text-gold-champagne">✓</span>
+    <span id="toast-message">Added to bag</span>
+  </div>
+
+  <!-- ===================== ORDER SUMMARY MODAL ===================== -->
+  <div
+    id="summary-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-[2px] p-4"
+    onclick="if(event.target === this) closeModal()"
+  >
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-fade-in">
+      <!-- Modal Header -->
+      <div class="bg-emerald-deep text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-gold-champagne font-semibold">Prototype Preview</span>
+          <h3 id="modal-title" class="font-serif text-lg font-semibold">Order Summary for WhatsApp</h3>
+        </div>
+        <button
+          onclick="closeModal()"
+          class="p-1.5 rounded-full hover:bg-white/15 text-white transition"
+          aria-label="Close modal"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-5 space-y-4">
+        <pre
+          id="modal-message-text"
+          class="bg-cream border border-stone-200 rounded-xl p-3.5 text-xs leading-relaxed text-stone-800 whitespace-pre-wrap font-sans max-h-72 overflow-y-auto"
+        ></pre>
+
+        <div class="bg-gold-soft/50 border border-gold-champagne/40 rounded-xl p-3 text-[11px] text-stone-700 leading-relaxed">
+          <strong>How this works in a real store:</strong> Clicking "Send to WhatsApp" would open your customer's WhatsApp app with this exact message pre-filled and addressed to Hacmat Stitches &amp; Islamic Store.
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button
+            onclick="copyModalMessage()"
+            class="flex-1 py-3 px-4 rounded-xl bg-emerald-deep hover:bg-emerald-mid text-white text-sm font-semibold transition flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4 text-gold-champagne" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copy-btn-label">Copy Order Message</span>
+          </button>
+          <button
+            onclick="closeModal()"
+            class="py-3 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-medium transition"
+          >
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== APPLICATION SCRIPT ===================== -->
+  <script>
+    // -------- Sample Product Catalog Data --------
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: 'Silk Chiffon Hijab',
+        category: 'Hijabs & Abayas',
+        price: 4500,
+        emoji: '🧣',
+        bg: 'from-emerald-100 to-emerald-50',
+        desc: 'Lightweight, breathable drape in soft pearl, emerald, and champagne tones.'
+      },
+      {
+        id: 2,
+        name: 'Nida Classic Abaya',
+        category: 'Hijabs & Abayas',
+        price: 28000,
+        emoji: '👗',
+        bg: 'from-stone-200 to-stone-100',
+        desc: 'Flowing Korean Nida fabric with modest wide sleeves and matching belt.'
+      },
+      {
+        id: 3,
+        name: 'Velvet Prayer Mat',
+        category: 'Prayer Essentials',
+        price: 12500,
+        emoji: '🕌',
+        bg: 'from-amber-100 to-orange-50',
+        desc: 'Plush padded prayer rug with subtle gold floral arch embroidery.'
+      },
+      {
+        id: 4,
+        name: 'Wooden Tasbih Beads',
+        category: 'Prayer Essentials',
+        price: 2500,
+        emoji: '📿',
+        bg: 'from-amber-50 to-stone-100',
+        desc: 'Smooth 99-bead sandalwood tasbih crafted for daily dhikr and gifting.'
+      },
+      {
+        id: 5,
+        name: 'Oud Al-Layl Attar (12ml)',
+        category: 'Attar & Scents',
+        price: 6000,
+        emoji: '🧴',
+        bg: 'from-yellow-100 to-amber-50',
+        desc: 'Rich, alcohol-free concentrated perfume oil with warm woody notes.'
+      },
+      {
+        id: 6,
+        name: 'Ankara Print Fabric (6 Yds)',
+        category: 'Fabrics',
+        price: 14000,
+        emoji: '🧵',
+        bg: 'from-teal-100 to-emerald-50',
+        desc: '100% cotton vibrant print ideal for custom boubous, kaftans, or two-pieces.'
+      },
+      {
+        id: 7,
+        name: 'Cotton Jersey Hijab',
+        category: 'Hijabs & Abayas',
+        price: 3500,
+        emoji: '🧕',
+        bg: 'from-emerald-50 to-stone-100',
+        desc: 'Soft, non-slip stretch jersey perfect for effortless everyday wear.'
+      },
+      {
+        id: 8,
+        name: 'Eid & Nikah Gift Box',
+        category: 'Prayer Essentials',
+        price: 22000,
+        emoji: '🎁',
+        bg: 'from-amber-100 to-emerald-50',
+        desc: 'Curated box with prayer mat, pocket Qur’an, tasbih, and mini attar.'
+      },
+      {
+        id: 9,
+        name: 'Musk Tahara Essence (6ml)',
+        category: 'Attar & Scents',
+        price: 4000,
+        emoji: '✨',
+        bg: 'from-stone-100 to-amber-50',
+        desc: 'Clean, creamy white musk oil with a long-lasting delicate finish.'
+      }
+    ];
+
+    const CATEGORIES = ['All', 'Hijabs & Abayas', 'Prayer Essentials', 'Attar & Scents', 'Fabrics'];
+    const LOCAL_DELIVERY_FEE = 1500;
+
+    // -------- App State --------
+    let activeTab = 'store';
+    let selectedCategory = 'All';
+    let deliveryMode = 'Store Pickup';
+    let bag = []; // Array of { productId, qty }
+    let toastTimer = null;
+
+    // -------- Helpers --------
+    function formatNaira(amount) {
+      return '₦' + Number(amount).toLocaleString('en-NG');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    // -------- Tab Navigation --------
+    function switchTab(tabName) {
+      activeTab = tabName;
+
+      // Toggle sections
+      ['store', 'stitches', 'bag'].forEach((id) => {
+        const section = document.getElementById(`tab-${id}`);
+        if (id === tabName) {
+          section.classList.remove('hidden');
+        } else {
+          section.classList.add('hidden');
+        }
+      });
+
+      // Update tab button styles
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isTarget = btn.getAttribute('data-tab') === tabName;
+        if (isTarget) {
+          btn.classList.add('border-gold-champagne', 'text-gold-champagne', 'bg-white/5');
+          btn.classList.remove('border-transparent', 'text-white/75', 'hover:text-white');
+        } else {
+          btn.classList.remove('border-gold-champagne', 'text-gold-champagne', 'bg-white/5');
+          btn.classList.add('border-transparent', 'text-white/75', 'hover:text-white');
+        }
+      });
+
+      if (tabName === 'bag') {
+        renderBag();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -------- Catalog Rendering & Filtering --------
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = cat === selectedCategory;
+        return `
+          <button
+            onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+            class="shrink-0 px-4 py-2 rounded-full text-xs font-medium border transition ${
+              active
+                ? 'bg-emerald-deep text-white border-emerald-deep shadow-sm'
+                : 'bg-white text-stone-600 border-stone-200 hover:border-emerald-deep/50'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(category) {
+      selectedCategory = category;
+      renderCategoryPills();
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      selectedCategory = 'All';
+      document.getElementById('search-input').value = '';
+      renderCategoryPills();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) => {
+        const matchesCat = selectedCategory === 'All' || p.category === selectedCategory;
+        const matchesSearch =
+          p.name.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('catalog-empty');
+      const countEl = document.getElementById('catalog-count');
+
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map((product) => `
+        <article class="bg-white rounded-2xl border border-stone-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+          <!-- Styled Emoji Visual Block -->
+          <div class="h-36 bg-gradient-to-br ${product.bg} flex items-center justify-center relative">
+            <span class="text-5xl select-none" aria-hidden="true">${product.emoji}</span>
+            <span class="absolute top-3 left-3 text-[10px] font-semibold uppercase tracking-wide bg-white/90 text-emerald-deep px-2.5 py-1 rounded-full shadow-sm">
+              ${product.category}
+            </span>
+          </div>
+
+          <!-- Product Info -->
+          <div class="p-4 flex-1 flex flex-col">
+            <h4 class="font-serif text-base font-semibold text-stone-900 leading-snug">
+              ${product.name}
+            </h4>
+            <p class="text-xs text-stone-500 mt-1 flex-1 leading-relaxed">
+              ${product.desc}
+            </p>
+            <div class="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-stone-100">
+              <span class="text-base font-bold text-emerald-deep">${formatNaira(product.price)}</span>
+              <button
+                onclick="addToBag(${product.id})"
+                class="px-3.5 py-2 rounded-xl bg-emerald-deep hover:bg-emerald-mid active:scale-95 text-white text-xs font-semibold transition shadow-sm"
+              >
+                + Add to Bag
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // -------- Shopping Bag Logic --------
+    function updateBagBadges() {
+      const totalItems = bag.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('header-bag-badge').textContent = totalItems;
+      document.getElementById('tab-bag-count').textContent = totalItems;
+    }
+
+    function addToBag(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = bag.find((item) => item.productId === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({ productId, qty: 1 });
+      }
+      updateBagBadges();
+      showToast(`${product.name} added to bag`);
+    }
+
+    function changeQty(productId, delta) {
+      const item = bag.find((i) => i.productId === productId);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        bag = bag.filter((i) => i.productId !== productId);
+      }
+      updateBagBadges();
+      renderBag();
+    }
+
+    function removeFromBag(productId) {
+      bag = bag.filter((i) => i.productId !== productId);
+      updateBagBadges();
+      renderBag();
+    }
+
+    function clearBag() {
+      bag = [];
+      updateBagBadges();
+      renderBag();
+      showToast('Shopping bag cleared');
+    }
+
+    function setDeliveryMode(mode) {
+      deliveryMode = mode;
+      renderBag();
+    }
+
+    function renderBag() {
+      const emptyEl = document.getElementById('bag-empty');
+      const contentEl = document.getElementById('bag-content');
+
+      if (bag.length === 0) {
+        emptyEl.classList.remove('hidden');
+        contentEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      contentEl.classList.remove('hidden');
+
+      const itemsContainer = document.getElementById('bag-items');
+      let subtotal = 0;
+
+      itemsContainer.innerHTML = bag.map((item) => {
+        const product = PRODUCTS.find((p) => p.id === item.productId);
+        const lineTotal = product.price * item.qty;
+        subtotal += lineTotal;
+
+        return `
+          <div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-3.5 sm:p-4 flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-xl bg-gradient-to-br ${product.bg} flex items-center justify-center text-2xl shrink-0">
+              ${product.emoji}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif text-sm sm:text-base font-semibold text-stone-900 truncate">${product.name}</h4>
+              <p class="text-xs text-stone-500">${formatNaira(product.price)} each</p>
+              <p class="text-xs font-semibold text-emerald-deep mt-0.5">${formatNaira(lineTotal)}</p>
+            </div>
+            <div class="flex flex-col items-end gap-2 shrink-0">
+              <div class="flex items-center gap-1.5 bg-cream border border-stone-200 rounded-lg p-1">
+                <button
+                  onclick="changeQty(${product.id}, -1)"
+                  class="w-6 h-6 rounded-md bg-white border border-stone-200 flex items-center justify-center text-stone-700 font-bold hover:bg-stone-100"
+                  aria-label="Decrease quantity"
+                >−</button>
+                <span class="w-6 text-center text-xs font-semibold">${item.qty}</span>
+                <button
+                  onclick="changeQty(${product.id}, 1)"
+                  class="w-6 h-6 rounded-md bg-white border border-stone-200 flex items-center justify-center text-stone-700 font-bold hover:bg-stone-100"
+                  aria-label="Increase quantity"
+                >+</button>
+              </div>
+              <button
+                onclick="removeFromBag(${product.id})"
+                class="text-[11px] text-red-500 hover:text-red-700 font-medium"
+              >
+                Remove
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Delivery toggle buttons styling
+      const pickupBtn = document.getElementById('mode-pickup');
+      const deliveryBtn = document.getElementById('mode-delivery');
+      if (deliveryMode === 'Store Pickup') {
+        pickupBtn.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition bg-emerald-deep text-white shadow-sm';
+        deliveryBtn.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-medium transition text-stone-600 hover:text-stone-900';
+      } else {
+        deliveryBtn.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition bg-emerald-deep text-white shadow-sm';
+        pickupBtn.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-medium transition text-stone-600 hover:text-stone-900';
+      }
+
+      const fee = deliveryMode === 'Local Delivery' ? LOCAL_DELIVERY_FEE : 0;
+      document.getElementById('bag-subtotal').textContent = formatNaira(subtotal);
+      document.getElementById('bag-delivery-label').textContent = deliveryMode;
+      document.getElementById('bag-delivery-fee').textContent = formatNaira(fee);
+      document.getElementById('bag-total').textContent = formatNaira(subtotal + fee);
+    }
+
+    // -------- Custom Stitches Form Submission --------
+    function handleCustomOrderSubmit(event) {
+      event.preventDefault();
+
+      const garment = document.getElementById('garment-type').value;
+      const date = document.getElementById('pickup-date').value;
+      const fabricSource = document.querySelector('input[name="fabric-source"]:checked').value;
+      const name = document.getElementById('tailor-name').value.trim();
+      const phone = document.getElementById('tailor-phone').value.trim();
+      const notes = document.getElementById('style-notes').value.trim();
+
+      const measurements = [
+        ['Bust/Chest', document.getElementById('m-bust').value.trim()],
+        ['Waist', document.getElementById('m-waist').value.trim()],
+        ['Hip', document.getElementById('m-hip').value.trim()],
+        ['Length', document.getElementById('m-length').value.trim()],
+        ['Sleeve', document.getElementById('m-sleeve').value.trim()],
+      ].filter(([, val]) => val !== '');
+
+      const measureText = measurements.length > 0
+        ? measurements.map(([label, val]) => `  - ${label}: ${val} in`).join('\n')
+        : '  - To be confirmed via WhatsApp';
+
+      const message =
+        `Assalamu Alaikum Hacmat Stitches & Islamic Store!\n` +
+        `I would like to request a *Custom Tailoring Order*:\n\n` +
+        `• Garment: ${garment}\n` +
+        `• Fabric Source: ${fabricSource}\n` +
+        `• Preferred Date: ${date}\n` +
+        `• Measurements:\n${measureText}\n` +
+        `• Style/Color Notes: ${notes || 'None provided'}\n\n` +
+        `Customer: ${name}\n` +
+        `Phone: ${phone}\n\n` +
+        `(Sent from the Hacmat Stitches web app prototype)`;
+
+      openModal('Custom Stitches WhatsApp Request', message);
+    }
+
+    // -------- Shopping Bag Summary Generation --------
+    function generateBagSummary() {
+      if (bag.length === 0) return;
+
+      const name = document.getElementById('bag-name').value.trim() || 'Not provided';
+      const note = document.getElementById('bag-note').value.trim() || 'None';
+      let subtotal = 0;
+
+      const lines = bag.map((item) => {
+        const product = PRODUCTS.find((p) => p.id === item.productId);
+        const lineTotal = product.price * item.qty;
+        subtotal += lineTotal;
+        return `• ${item.qty}x ${product.name} — ${formatNaira(lineTotal)}`;
+      });
+
+      const fee = deliveryMode === 'Local Delivery' ? LOCAL_DELIVERY_FEE : 0;
+      const total = subtotal + fee;
+
+      const message =
+        `Assalamu Alaikum Hacmat Stitches & Islamic Store!\n` +
+        `I would like to place the following *Store Order*:\n\n` +
+        `${lines.join('\n')}\n\n` +
+        `Subtotal: ${formatNaira(subtotal)}\n` +
+        `${deliveryMode}: ${formatNaira(fee)}\n` +
+        `*Estimated Total: ${formatNaira(total)}*\n\n` +
+        `Customer: ${name}\n` +
+        `Address / Note: ${note}\n\n` +
+        `(Sent from the Hacmat Stitches web app prototype)`;
+
+      openModal('Store Order Summary for WhatsApp', message);
+    }
+
+    // -------- Modal Controls & Clipboard --------
+    function openModal(title, text) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message-text').textContent = text;
+      document.getElementById('copy-btn-label').textContent = 'Copy Order Message';
+
+      const modal = document.getElementById('summary-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('summary-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyModalMessage() {
+      const text = document.getElementById('modal-message-text').textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        document.getElementById('copy-btn-label').textContent = 'Copied!';
+        showToast('Order message copied to clipboard');
+      } catch (err) {
+        showToast('Could not copy automatically');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // -------- Initialization --------
+    window.onload = function () {
+      // Set default pickup date to 7 days from today
+      const dateInput = document.getElementById('pickup-date');
+      const nextWeek = new Date();
+      nextWeek.setDate(nextWeek.getDate() + 7);
+      dateInput.value = nextWeek.toISOString().split('T')[0];
+
+      renderCategoryPills();
+      renderCatalog();
+      updateBagBadges();
+      switchTab('store');
+    };
+  </script>
+</body>
+</html>
+```
